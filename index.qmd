@@ -1,0 +1,81 @@
+---
+title: "Diseños experimetales"
+author: "Royber"
+format: html
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this 
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+```{r}
+library(agricolae)
+```
+
+# DCA
+Factor → dosis de fertilización nitrogenada (kg/ha) 0 ~ testigo 50 100 Diseño: DCA Repeticiones: 5 UE → 3 dosis x 5 rep = 15
+
+```{r}
+# Definición de los tratamientos (factor: dosis de fertilización nitrogenada)
+tratamientos <- c("0", "50", "100")
+
+# Diseño completamente al azar (DCA) con 5 repeticiones
+diseño <- design.crd(
+  trt = tratamientos,   # tratamientos
+  r = 5,                # número de repeticiones
+  seed = 123,           # semilla para reproducibilidad
+  serie = 2             # numeración de las unidades experimentales
+)
+
+# Visualización del diseño generado
+print(diseño)
+```
+
+```{r}
+# Exportación de la tabla del diseño
+diseño$book
+```
+
+# DBCA en factorial
+Factor 1 → dosis de fertilización nitrogenada (Kg/ha) Factor 2 → cultivares papa peruanita canchan Diseño: DBCA Repeticiones: 4 UE → 3 dosis x 2 cultivos x 4 rep = 24
+
+```{r}
+trt<-c(3,2) # factorial 3x2
+outdesign <-design.ab(trt, r=3, serie=2)
+book<-outdesign$book
+book
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
